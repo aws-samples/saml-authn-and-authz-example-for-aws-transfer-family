@@ -46,5 +46,6 @@ appsec
 /dist/
 !/projenrc/tsconfig.json
 .nx/
+!/.github/workflows/pull-request-build.yml
 !/nx.json
 !/.projenrc.ts
