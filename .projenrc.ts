@@ -75,7 +75,14 @@ const pnpmOverrides: Record<string, string> = {
   "postcss@<8.5.18": ">=8.5.18",
   "rollup@>=4.0.0 <4.59.0": ">=4.59.0",
   "glob@>=10.2.0 <10.5.0": ">=10.5.0",
-  "tar@<7.5.11": ">=7.5.11",
+  // GHSA-qxr8-q827-836c (glob >=13.0.5 <=14.0.5); cacache 21 declares ^14.0.3.
+  "glob@>=13.0.5 <14.0.7": ">=14.0.7 <15.0.0",
+  // GHSA-ghv9-86vm-4v8m (cross-spawn >=7.0.0 <7.1.0), via eslint.
+  "cross-spawn@>=7.0.0 <7.1.2": ">=7.1.2 <8.0.0",
+  // Every tar 7.x is vulnerable (GHSA-25mm-r35j-6hgm and the advisories of
+  // 2026-12-02); the fixes are only in 8.x. pacote 22 (^7.4.3) and node-gyp 13
+  // (^7.5.7), both pulled in by @npmcli/arborist, have no release on tar 8.
+  "tar@<8.0.5": ">=8.0.5 <9.0.0",
   "sigstore@<4.1.1": ">=4.1.1",
   "ip-address@<10.3.1": ">=10.3.1",
   "js-yaml@>=3.0.0 <3.15.2": ">=3.15.2",
@@ -86,7 +93,8 @@ const pnpmOverrides: Record<string, string> = {
   "constructs@<10.5.0": ">=10.5.0",
   "minimatch@>=3.0.0 <3.1.3": ">=3.1.3 <4.0.0",
   "minimatch@>=5.0.0 <5.1.8": ">=5.1.8 <6.0.0",
-  "minimatch@>=7.0.0 <11.0.1": "11.0.4",
+  // 11.0.8+ fixes GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4 and GHSA-hqmv-qgp3-jx75.
+  "minimatch@>=7.0.0 <11.0.10": ">=11.0.10 <12.0.0",
   "vite@>=5.0.0 <6.4.5": ">=6.4.5 <7.0.0",
   "tinypool@<2.1.2": ">=2.1.2 <3.0.0",
   "esbuild@<0.25.0": ">=0.25.0 <0.26.0",
