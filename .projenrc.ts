@@ -253,6 +253,13 @@ const main = async () => {
   root.gitignore.exclude(".nx/");
 
   root.github?.tryFindWorkflow("pull-request-lint")?.file?.addOverride("jobs.validate.steps.0.uses", semanticPrAction);
+  // GitHub blocks pull_request_target by default in public repos since 2026-12-02
+  // (startup_failure). The lint only reads the PR title, so pull_request works.
+  const lintFile = root.github?.tryFindWorkflow("pull-request-lint")?.file;
+  lintFile?.addDeletionOverride("on.pull_request_target");
+  lintFile?.addOverride("on.pull_request", {
+    types: ["labeled", "opened", "synchronize", "reopened", "ready_for_review", "edited"],
+  });
 
   new PnpmWorkspace(root);
   new Nx(root); // add nx to root
